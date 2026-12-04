@@ -17,16 +17,14 @@ I built a P4 prototype on Intel Tofino-1 with a Python controller. In the lab, I
 
 The clock starts when the switch observes a gap. Any time between the first lost packet and that observation falls outside the 5 ms figure. The test also depended on some packets continuing to arrive so that a gap could be observed. A complete outage and the decision to move traffic safely back to the primary path are separate questions.
 
-## Code and figure
+## Hardware results
 
-![Four traffic classes and the measured failover interval](results.png)
+[Forwarding observations](paths.csv) and [switch-clock timing](timing.csv) summarize the Tofino tests. The affected class sent 2,000 test packets over the backup. Each of the three healthy classes sent 2,000 over the primary. These counts exclude one background packet. Run the [Python analysis](analyze_results.py) with `python analyze_results.py` to check the paths and read the minimum, median and maximum measured intervals.
 
-The first panel follows four test classes through failover. Each class carried 2,000 test packets. The totals exclude a separate background packet on one healthy class. The second panel shows the observed minimum, median and maximum time from the gap event to the first rerouted packet. The points summarize the measurements; their spacing does not describe the distribution of individual trials.
+## Separate experiment: choosing what to monitor
 
-[Python analysis](analyze_results.py) · [Forwarding observations](paths.csv) · [Switch-clock timing](timing.csv)
+![Average monitoring reward for seven policies across nine traffic scenarios](results.png)
 
-The script reads the included aggregate measurements, prints the results and redraws the figure. From this directory, with Python 3 and Matplotlib installed, run:
+This is the original Python-generated figure from a software experiment on choosing network measurements. Each column is a policy, each row is a traffic scenario, and a higher score means better performance on the monitoring objective. Fixed MCP scored highest under steady traffic (0.576). The adaptive MCP policy scored highest during a flash crowd (0.565). Sketch-only monitoring led under resource pressure (0.438).
 
-```sh
-python analyze_results.py
-```
+The heatmap comes from the controller�s dry-run evaluation. The original Matplotlib script read the experiment summaries and plotted their average rewards. The 5 ms failover measurement above comes from a separate test on Tofino hardware.
