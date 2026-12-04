@@ -2,6 +2,8 @@
 
 **Project summary by Philip Akekudaga**
 
+[P4 forwarding and C++ simulation excerpts](code/) | [Original monitoring-policy plot](results.png)
+
 A link can stay up and carry most traffic normally while dropping packets from one traffic class. If the controller moves everything off the link, it also moves traffic that was getting through. I wanted to see whether a switch could move just the affected class, and how to check that the other classes stayed where they were.
 
 ## What I tested
@@ -27,4 +29,4 @@ The clock starts when the switch observes a gap. Any time between the first lost
 
 This is the original Python-generated figure from a software experiment on choosing network measurements. Each column is a policy, each row is a traffic scenario, and a higher score means better performance on the monitoring objective. Fixed MCP scored highest under steady traffic (0.576). The adaptive MCP policy scored highest during a flash crowd (0.565). Sketch-only monitoring led under resource pressure (0.438).
 
-The heatmap comes from the controller’s dry-run evaluation. The original Matplotlib script read the experiment summaries and plotted their average rewards. The 5 ms failover measurement above comes from a separate test on Tofino hardware.
+The heatmap comes from the controller's dry-run evaluation. The original Matplotlib script read the experiment summaries and plotted their average rewards. The 5 ms failover measurement above comes from a separate test on Tofino hardware.
