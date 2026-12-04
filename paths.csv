@@ -1,0 +1,5 @@
+traffic_class,expected_path,observed_path,test_packets
+Affected,Backup,Backup,2000
+Healthy A,Primary,Primary,2000
+Healthy B,Primary,Primary,2000
+Healthy C,Primary,Primary,2000

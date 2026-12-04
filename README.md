@@ -16,3 +16,17 @@ I built a P4 prototype on Intel Tofino-1 with a Python controller. In the lab, I
 ## What the measurement covers
 
 The clock starts when the switch observes a gap. Any time between the first lost packet and that observation falls outside the 5 ms figure. The test also depended on some packets continuing to arrive so that a gap could be observed. A complete outage and the decision to move traffic safely back to the primary path are separate questions.
+
+## Code and figure
+
+![Four traffic classes and the measured failover interval](results.png)
+
+The first panel follows four test classes through failover. Each class carried 2,000 test packets. The totals exclude a separate background packet on one healthy class. The second panel shows the observed minimum, median and maximum time from the gap event to the first rerouted packet. The points summarize the measurements; their spacing does not describe the distribution of individual trials.
+
+[Python analysis](analyze_results.py) · [Forwarding observations](paths.csv) · [Switch-clock timing](timing.csv)
+
+The script reads the included aggregate measurements, prints the results and redraws the figure. From this directory, with Python 3 and Matplotlib installed, run:
+
+```sh
+python analyze_results.py
+```
