@@ -1,5 +1,7 @@
 # MCP | Selective failover under partial packet loss
 
+**Project summary by Philip Akekudaga**
+
 A link can stay up and carry most traffic normally while dropping packets from one traffic class. If the controller moves everything off the link, it also moves traffic that was getting through. I wanted to see whether a switch could move just the affected class, and how to check that the other classes stayed where they were.
 
 ## What I tested
